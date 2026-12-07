@@ -24,7 +24,6 @@ def todo_page(page: Page):
 
 
 def add(page: Page, title, description="", due="", priority="medium"):
-    page.locator("#new-task").click()
     page.fill("#title", title)
     if description or due or priority != "medium":
         page.locator("#options-toggle").click()
@@ -51,13 +50,13 @@ def item(page: Page, title):
 
 def test_initial_screen(todo_page: Page, shot):
     expect(todo_page).to_have_title("To-Do List")
-    expect(todo_page.get_by_role("heading", level=1)).to_have_text("할 일")
-    expect(todo_page.locator("#add-dialog")).to_be_hidden()
+    expect(todo_page.get_by_role("heading", level=1)).to_have_text("To-Do")
+    expect(todo_page.locator("#title")).to_be_visible()
     expect(todo_page.locator("#agenda")).to_be_hidden()
-    expect(todo_page.locator("#controls")).to_be_hidden()
+    expect(todo_page.locator("#task-options")).to_be_hidden()
     expect(todo_page.locator("#priority")).to_have_value("medium")           # 우선순위 기본값 = 보통
     expect(todo_page.locator("#sort")).to_have_value("created")
-    expect(todo_page.get_by_placeholder("제목 검색")).to_be_hidden()
+    expect(todo_page.get_by_placeholder("제목 검색")).to_be_visible()
     expect(todo_page.locator("#todo-form button[type=submit]")).to_be_disabled()   # 제목이 비어 있으면 비활성
     expect(todo_page.locator("#filters button[aria-pressed=true]")).to_have_text("전체")
     shot("첫화면")
@@ -69,6 +68,20 @@ def test_mobile_layout_has_no_horizontal_scroll(todo_page: Page, shot):
     overflow = todo_page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     assert overflow <= 0
     shot("모바일")
+
+
+def test_eight_short_tasks_fit_first_mobile_screen(todo_page: Page):
+    page = todo_page
+    page.set_viewport_size({"width": 390, "height": 700})
+    # Fix the list size independently of any other records on the server.
+    rows = [dict(id=i, title=f"할 일 {i}", due_date=None, completed=i > 5,
+                 priority="medium", tags=[], description="") for i in range(1, 9)]
+    page.route("**/todos?sort=created", lambda route: route.fulfill(json=rows))
+    page.reload()
+    tasks = page.locator("#todo-list li")
+    expect(tasks).to_have_count(8)
+    for selector in ["h1", "#stat-meter", "#title", "#search", "#filters", "#todo-list li:last-child"]:
+        expect(page.locator(selector)).to_be_in_viewport(ratio=1)
 
 
 # ---------- 추가 ----------
@@ -86,7 +99,6 @@ def test_add_todo(todo_page: Page, shot):
 
 
 def test_add_button_disabled_without_title(todo_page: Page, shot):
-    todo_page.locator("#new-task").click()
     expect(todo_page.locator("#description")).to_be_hidden()
     todo_page.locator("#options-toggle").click()
     todo_page.fill("#description", "제목 없이 설명만")
@@ -141,7 +153,6 @@ def test_search_filters_by_title_and_shows_count(todo_page: Page, shot):
     add(todo_page, f"{PREFIX} DevOps 과제 제출")
     add(todo_page, f"{PREFIX} devops 발표 준비")
 
-    todo_page.locator("#view-options").click()
     todo_page.fill("#search", f"{PREFIX} DEVOPS")                            # 대소문자 무시
     expect(todo_page.locator("#todo-list li")).to_have_count(2)
     expect(item(todo_page, f"{PREFIX} 장보기")).to_have_count(0)
@@ -155,7 +166,6 @@ def test_search_filters_by_title_and_shows_count(todo_page: Page, shot):
 
 
 def test_search_no_result_message(todo_page: Page, shot):
-    todo_page.locator("#view-options").click()
     todo_page.fill("#search", f"{PREFIX}-없는검색어")
     expect(todo_page.locator("#todo-list li")).to_have_count(0)
     expect(todo_page.locator("#empty")).to_be_visible()
@@ -170,7 +180,6 @@ def test_search_combined_with_filter(todo_page: Page, shot):
     done.get_by_role("checkbox").check()
     expect(done.locator(".title")).to_have_class(re.compile("done"))
 
-    todo_page.locator("#view-options").click()
     todo_page.fill("#search", f"{PREFIX} 필터")
     todo_page.get_by_role("button", name="완료", exact=True).click()
     expect(todo_page.locator("#todo-list li")).to_have_count(1)
@@ -195,11 +204,11 @@ def test_sort_by_priority(todo_page: Page, shot):
     add(todo_page, f"{PREFIX} 정렬 낮음", priority="low")
     add(todo_page, f"{PREFIX} 정렬 보통")
     add(todo_page, f"{PREFIX} 정렬 높음", priority="high")
-    todo_page.locator("#view-options").click()
     todo_page.fill("#search", f"{PREFIX} 정렬")
     titles = todo_page.locator("#todo-list li .title")
     expect(titles).to_have_text([f"{PREFIX} 정렬 낮음", f"{PREFIX} 정렬 보통", f"{PREFIX} 정렬 높음"])   # 등록순
 
+    todo_page.locator(".preferences > summary").click()
     todo_page.select_option("#sort", "priority")
     expect(titles).to_have_text([f"{PREFIX} 정렬 높음", f"{PREFIX} 정렬 보통", f"{PREFIX} 정렬 낮음"])
     shot("우선순위정렬")
@@ -221,7 +230,6 @@ def test_complete_and_filter(todo_page: Page, shot):
     row.get_by_role("checkbox").check()
     expect(row.locator(".title")).to_have_class(re.compile("done"))
 
-    todo_page.locator("#view-options").click()
     todo_page.locator("#filters").get_by_role("button", name="미완료").click()
     expect(item(todo_page, f"{PREFIX} 완료할 일")).to_have_count(0)
     todo_page.get_by_role("button", name="완료", exact=True).click()
@@ -325,8 +333,8 @@ def test_today_and_priority_shortcuts_with_search_and_tags(todo_page: Page):
         page.request.post("/todos", data={"title": title + name, "priority": priority, "due_date": due,
                                           "completed": completed, "tags": ["바로가기"] if name == "오늘" else []})
     page.reload()
-    page.locator("#view-options").click()
     page.fill("#search", title)
+    page.locator(".preferences > summary").click()
     page.locator("[data-filter=today]").click()
     expect(page.locator("#todo-list li")).to_have_count(2)
     expect(item(page, title + "보통")).to_be_visible()
@@ -349,5 +357,5 @@ def test_task_actions_keyboard_and_dismissal(todo_page: Page):
     expect(summary).to_be_focused()
     expect(row.get_by_role("button", name="편집")).to_be_hidden()
     summary.click()
-    todo_page.locator("#view-options").click()
+    todo_page.locator("#search").click()
     expect(row.get_by_role("button", name="삭제")).to_be_hidden()
