@@ -8,12 +8,16 @@
     <style>
         :root {
             color-scheme: light dark;
-            --bg: #f7f7f2; --card: #fffefa; --ink: #233a34; --muted: #606e65; --edge: #d9dfd5;
-            --soft: #eff2ea; --accent: #1a5b46; --active: #dfeddb; --bad: #99432d; --bad-bg: #f9e7dd;
-            --gold: #835913; --gold-bg: #f7edcf; --shadow: 0 5px 16px rgba(31, 55, 42, .04);
+            --bg: #fff; --surface: #fff; --soft: #f3f3f5; --edge: #e2e2e6;
+            --ink: #222226; --muted: #64646b; --outline: #93939b;
+            --accent: #325d9c; --danger: #a13e39; --tint: #eaf0fa;
         }
         @media (prefers-color-scheme: dark) {
-            :root { --bg: #151c19; --card: #1d2722; --ink: #e4ede5; --muted: #afbbb1; --edge: #39463e; --soft: #28352c; --accent: #a4d7af; --active: #334e3c; --bad: #ffba9f; --bad-bg: #482e26; --gold: #f5d387; --gold-bg: #413824; --shadow: none; }
+            :root {
+                --bg: #151517; --surface: #202023; --soft: #29292d; --edge: #38383d;
+                --ink: #f2f2f4; --muted: #b0b0b9; --outline: #93939d;
+                --accent: #a7c6fc; --danger: #f3a8a3; --tint: #29364c;
+            }
         }
         * { box-sizing: border-box; }
         [hidden] { display: none !important; }
@@ -24,38 +28,35 @@
         button, select, summary { cursor: pointer; }
         button { border: 0; background: transparent; }
         button:disabled { cursor: default; }
-        :focus-visible { outline: 3px solid #b57926; outline-offset: 3px; }
-        input:not([type=checkbox]), select { min-width: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--card); padding: 8px 10px; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        input:not([type=checkbox]), select { min-width: 0; border: 1px solid var(--edge); border-radius: 8px; background: var(--surface); padding: 8px 10px; }
         input::placeholder { color: var(--muted); opacity: 1; }
-        .nav { border-bottom: 1px solid var(--edge); background: var(--card); }
-        .nav-inner, .app { max-width: 1176px; margin: auto; padding-inline: clamp(15px, 4vw, 48px); }
-        .nav-inner, .nav-links, .brand, .section-head, .search, .quick, .week-controls, .week-controls div, .agenda-title { display: flex; align-items: center; }
+        .nav { border-bottom: 1px solid var(--edge); }
+        .nav-inner, .app { max-width: 1136px; margin: auto; padding-inline: clamp(18px, 4vw, 48px); }
+        .nav-inner, .nav-links, .section-head, .search, .quick, .week-controls, .week-controls div { display: flex; align-items: center; }
         .nav-inner { height: 54px; justify-content: space-between; }
-        .brand { gap: 9px; font-size: 25px; letter-spacing: -.07em; line-height: 1; font-weight: 750; }
-        .brand-mark { display: grid; place-items: center; width: 29px; height: 31px; color: #e2f1bb; background: #245642; border-radius: 7px 7px 10px 7px; font-size: 21px; }
-        .brand-mark::before { content: "✓"; }
-        .nav-links { gap: 22px; color: var(--muted); font-size: 13px; font-weight: 650; }
+        .brand { display: block; font-size: 22px; line-height: 1; font-weight: 650; letter-spacing: -.045em; }
+        .nav-links { gap: 22px; font-size: 13px; color: var(--muted); }
         .nav-links a { padding-block: 10px; }
-        .nav-links a:hover { color: var(--accent); }
-        .app { padding-top: 18px; padding-bottom: 28px; }
-        .hero { background: #204b3f; color: #fffef5; border-radius: 14px; padding: 20px 26px; display: grid; grid-template-columns: minmax(0,1fr) minmax(135px,205px); align-items: center; gap: 22px; }
-        .headline h2 { word-break: keep-all; font-size: clamp(24px, 2.7vw, 34px); line-height: 1.25; letter-spacing: -.045em; }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 5px; }
-        .hero-actions button { padding: 3px 0; color: #edf5df; font-size: 14px; }
-        .hero-actions button::before { content: ""; display: inline-block; width: 7px; height: 7px; background: #d2e8aa; border-radius: 50%; margin: 0 6px 1px 0; }
-        .hero-actions button + button::before { background: #edb8a5; }
-        .hero-actions button:hover, .hero-actions button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 4px; }
-        .hero-progress { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 8px; }
-        .progress-label { white-space: nowrap; font-weight: 600; font-size: 14px; }
-        .rate { font-size: 25px; line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
-        .rate span { font-size: 15px; }
-        .hero-progress p { grid-column: 1/-1; font-size: 13px; color: #dce7dd; }
-        .meter { grid-column: 1/-1; height: 5px; background: #4c6e60; margin: 3px 0; border-radius: 4px; overflow: hidden; }
-        .meter span { display: block; height: 100%; background: #d7eead; width: 0; }
-        .workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(265px,.45fr); align-items: start; gap: clamp(22px,3vw,36px); margin-top: 24px; }
+        .nav-links a:hover { color: var(--ink); }
+        .app { padding-bottom: 28px; }
+        .hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(140px,200px); align-items: center; gap: 20px; padding: 28px 0 23px; border-bottom: 1px solid var(--edge); }
+        .headline h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-size: clamp(31px, 3.6vw, 43px); line-height: 1.18; font-weight: 680; letter-spacing: -.055em; }
+        #weekday { color: var(--muted); font-size: .48em; letter-spacing: -.025em; font-weight: 450; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 3px 14px; margin-top: 7px; }
+        .hero-actions button { font-size: 14px; color: var(--muted); padding: 2px 0; }
+        .hero-actions b { color: var(--ink); font-weight: 620; }
+        .hero-actions button:hover, .hero-actions button[aria-pressed=true] { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+        .hero-progress { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 8px; }
+        .progress-label { white-space: nowrap; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+        .rate { font-size: 16px; font-variant-numeric: tabular-nums; font-weight: 600; }
+        .rate span { font-size: .8em; }
+        .meter { grid-column: 1/-1; height: 3px; border-radius: 2px; overflow: hidden; background: var(--edge); }
+        .meter span { width: 0; display: block; height: 100%; background: var(--ink); }
+        .workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(265px,.47fr); align-items: start; gap: clamp(24px,4vw,52px); margin-top: 25px; }
         #tasks, #agenda { min-width: 0; scroll-margin-top: 14px; }
         .section-head, .week-controls { justify-content: space-between; gap: 10px; }
-        .section-head h2, .agenda-title h2 { font-size: 23px; line-height: 1.3; letter-spacing: -.045em; }
+        .section-head h2, .agenda-title h2 { font-size: 22px; font-weight: 640; line-height: 1.3; letter-spacing: -.035em; }
         .search { gap: 7px; color: var(--muted); }
         .search-icon { width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 50%; position: relative; margin-left: 4px; }
         .search-icon::after { content: ""; position: absolute; width: 6px; height: 1.5px; background: currentColor; transform: rotate(45deg); right: -4px; bottom: -2px; }
@@ -63,128 +64,118 @@
         .section-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 9px; min-width: 0; }
         #count { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
         .search { flex: 0 0 auto; }
-        #todo-form { margin: 14px 0 10px; border: 1px solid var(--edge); border-radius: 9px; background: var(--card); padding: 6px 8px 6px 13px; }
+        #todo-form { margin: 14px 0 10px; border: 1px solid transparent; border-radius: 10px; background: var(--soft); padding: 5px 7px 5px 12px; }
+        #todo-form:focus-within { border-color: var(--outline); }
         .quick { gap: 8px; }
-        .plus { font-size: 22px; color: var(--accent); }
+        .plus { font-size: 21px; font-weight: 400; color: var(--muted); }
         .quick input { flex: 1; border: 0; background: transparent; padding: 5px 0; font-size: 16px; }
         .option-button, .tools button, .sort select { font-size: 13px; background: transparent; color: var(--muted); border: 0; }
         .option-button, .primary { padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
-        .option-button[aria-expanded=true], .tools button[aria-expanded=true] { background: var(--active); color: var(--accent); }
-        .primary { background: #245c45; color: white; font-weight: 650; }
-        .primary:disabled { background: var(--soft); color: var(--muted); }
+        .option-button[aria-expanded=true], .tools button[aria-expanded=true] { background: var(--soft); color: var(--accent); }
+        .primary { background: var(--ink); color: var(--bg); font-weight: 600; }
+        .primary:disabled { background: var(--edge); color: var(--muted); }
         .fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; padding: 12px 3px 6px; }
         .fields label { display: grid; gap: 4px; color: var(--muted); font-size: 13px; }
         .fields .wide { grid-column: 1/-1; }
         .fields input, .fields select { width: 100%; color: var(--ink); }
         #added-status:not(:empty) { margin: 4px 0; color: var(--accent); font-size: 13px; overflow-wrap: anywhere; }
         .toolbar, #filters, .tools, #tag-filters, .metadata, .tags { display: flex; align-items: center; flex-wrap: wrap; }
-        .toolbar { justify-content: space-between; gap: 2px 8px; border-bottom: 1px solid var(--edge); }
-        #filters { gap: 1px; }
-        #filters button { padding: 7px 9px; font-size: 14px; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; }
-        #filters button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); font-weight: 700; }
+        .toolbar { justify-content: space-between; gap: 4px 8px; padding: 4px 0 9px; border-bottom: 1px solid var(--edge); }
+        #filters { gap: 2px; padding: 2px; border-radius: 7px; background: var(--soft); }
+        #filters button { padding: 4px 9px; font-size: 13px; color: var(--muted); border: 1px solid transparent; border-radius: 5px; white-space: nowrap; }
+        #filters button[aria-pressed=true] { color: var(--ink); background: var(--surface); border-color: var(--edge); font-weight: 620; }
         .tools { gap: 4px; margin-left: auto; }
         .tools button, .sort select { padding: 5px; border-radius: 5px; }
         .tools button { overflow-wrap: anywhere; }
         #tag-filters { gap: 4px; margin-top: 8px; }
         .tag, #scope { font-size: 13px; border-radius: 5px; background: var(--soft); color: var(--muted); padding: 2px 6px; overflow-wrap: anywhere; }
         .tag small { margin-left: 4px; }
-        #scope { margin: 8px 0 0; }
-        #scope, .tag[aria-pressed=true] { color: var(--accent); background: var(--active); }
-        #todo-list { padding: 0 16px; margin: 10px 0 0; list-style: none; border: 1px solid var(--edge); border-radius: 10px; background: var(--card); }
+        #scope, .tag[aria-pressed=true] { color: var(--accent); background: var(--soft); }
+        #todo-list { padding: 0; margin: 0; list-style: none; }
         #todo-list:empty { display: none; }
-        #todo-list li { display: grid; grid-template-columns: 20px minmax(0,1fr) 32px; align-items: start; gap: 10px; padding: 13px 0; }
+        #todo-list li { display: grid; grid-template-columns: 22px minmax(0,1fr) 32px; align-items: start; gap: 9px; padding: 14px 0; }
         #todo-list li + li { border-top: 1px solid var(--edge); }
-        input[type=checkbox] { appearance: none; width: 19px; height: 19px; border: 1.5px solid var(--muted); border-radius: 6px; margin: 4px 0 0; background: var(--card); cursor: pointer; }
-        input[type=checkbox]:checked { background: #28644e; border-color: #28644e; }
-        input[type=checkbox]:checked::after { content: ""; display: block; width: 4px; height: 8px; margin: 2px auto; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-        .title { font-weight: 680; font-size: 19px; line-height: 1.35; letter-spacing: -.025em; overflow-wrap: anywhere; }
+        input[type=checkbox] { appearance: none; width: 21px; height: 21px; border: 1.5px solid var(--outline); border-radius: 50%; margin: 2px 0 0; background: transparent; cursor: pointer; }
+        input[type=checkbox]:checked { background: var(--ink); border-color: var(--ink); }
+        input[type=checkbox]:checked::after { content: ""; display: block; width: 4px; height: 8px; margin: 3px auto; border: solid var(--bg); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+        .title { font-weight: 600; font-size: 19px; line-height: 1.35; letter-spacing: -.025em; overflow-wrap: anywhere; }
         .title.done { color: var(--muted); text-decoration: line-through; }
         .desc { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 2px; overflow-wrap: anywhere; }
-        .metadata { gap: 2px 9px; margin-top: 5px; font-size: 13px; color: var(--muted); }
+        .metadata { gap: 2px 0; margin-top: 3px; font-size: 13px; color: var(--muted); }
+        .metadata > * + *::before { content: ""; display: inline-block; vertical-align: middle; width: 2px; height: 2px; margin: 0 7px; border-radius: 50%; background: var(--outline); }
         .due { font-variant-numeric: tabular-nums; }
-        .due.soon { color: var(--gold); }
-        .due.overdue { color: var(--bad); }
-        .badge { border-radius: 4px; padding: 0 5px; background: var(--soft); font-size: 12px; line-height: 1.55; font-weight: 600; }
-        .badge.high { background: var(--bad-bg); color: var(--bad); }
-        .badge.low { background: var(--active); color: var(--accent); }
+        .due.soon { color: var(--ink); }
+        .due.overdue { color: var(--danger); }
+        .badge { font-size: inherit; }
+        .badge.high { font-weight: 650; color: var(--ink); }
         .tags { gap: 4px; min-width: 0; }
         .tags .tag { background: transparent; padding: 0; }
         .actions { position: relative; justify-self: end; }
         .actions summary { display: grid; place-items: center; width: 32px; height: 32px; list-style: none; font: bold 20px/1 system-ui; border-radius: 6px; color: var(--muted); }
         .actions summary::-webkit-details-marker { display: none; }
         .actions summary:hover, .actions[open] summary { background: var(--soft); }
-        .action-list { position: absolute; z-index: 2; right: 0; top: 100%; min-width: 88px; display: grid; padding: 4px; border: 1px solid var(--edge); border-radius: 8px; background: var(--card); box-shadow: 0 3px 12px #172e241a; }
+        .action-list { position: absolute; z-index: 2; right: 0; top: 100%; min-width: 88px; display: grid; padding: 4px; border: 1px solid var(--edge); border-radius: 8px; background: var(--surface); box-shadow: 0 4px 16px #11111114; }
         .action-list .text-btn { text-align: left; min-height: 32px; }
         .text-btn { color: var(--muted); border-radius: 5px; font-size: 14px; padding: 5px 8px; }
         .text-btn:hover, .tag:hover, .week-controls button:hover, .agenda-foot button:hover { background: var(--soft); }
-        .danger { color: var(--bad); }
-        mark { background: #f1db88; color: #293625; border-radius: 2px; }
-        #agenda { padding: 18px; background: var(--card); border: 1px solid var(--edge); border-radius: 14px; box-shadow: var(--shadow); }
-        .agenda-title { gap: 9px; }
-        .agenda-title h2 { font-size: 21px; }
-        .calendar-icon { width: 18px; height: 17px; border: 1.8px solid var(--accent); border-radius: 3px; background: linear-gradient(to bottom,transparent 4px,var(--accent) 4px,var(--accent) 5.5px,transparent 5.5px); }
-        .week-controls { margin: 14px 0 8px; color: var(--muted); }
+        .danger { color: var(--danger); }
+        mark { background: var(--tint); color: var(--ink); border-radius: 2px; }
+        #agenda { padding-left: clamp(18px,2.6vw,32px); border-left: 1px solid var(--edge); }
+        .agenda-title h2 { font-size: 20px; }
+        .week-controls { margin: 13px 0 6px; color: var(--muted); }
         #week-range { font-size: 13px; font-weight: 650; }
-        .week-controls button { border: 1px solid var(--edge); border-radius: 5px; min-height: 28px; padding: 0 6px; font-size: 12px; }
+        .week-controls button { border-radius: 5px; min-height: 28px; padding: 0 6px; font-size: 12px; }
         .week-controls div { gap: 3px; }
         #prev-week, #next-week { font: 20px/1 system-ui; min-width: 25px; }
         #week-days { display: grid; gap: 2px; }
-        .day { width: 100%; display: grid; grid-template-columns: 32px minmax(0,1fr) auto; text-align: left; align-items: center; gap: 9px; padding: 6px; border-radius: 7px; border: 1px solid transparent; }
-        .day:hover, .day[aria-pressed=true] { border-color: var(--accent); }
-        .day.current { background: var(--active); }
-        .day-num { font-size: 18px; line-height: 1; font-weight: 650; text-align: center; font-variant-numeric: tabular-nums; }
-        .day-name { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
-        .day-task { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
-        .day.quiet .day-task { color: var(--muted); font-weight: 400; }
-        .day-count { font-weight: 650; font-size: 13px; color: var(--accent); }
+        .day { width: 100%; display: grid; grid-template-columns: 27px 18px minmax(0,1fr) auto; text-align: left; align-items: center; gap: 6px; min-height: 40px; padding: 4px 3px; border-radius: 6px; }
+        .day:hover, .day[aria-pressed=true] { background: var(--soft); }
+        .day-num { display: grid; place-items: center; width: 27px; height: 27px; font-size: 16px; font-weight: 580; font-variant-numeric: tabular-nums; }
+        .day.current .day-num { background: var(--ink); color: var(--bg); border-radius: 50%; }
+        .day-name, .day-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+        .day-task { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 520; }
+        .day.quiet .day-task { color: var(--muted); }
         .agenda-foot { margin-top: 11px; padding-top: 8px; border-top: 1px solid var(--edge); }
         .agenda-foot button { width: 100%; border-radius: 6px; padding: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
-        .agenda-foot button[aria-pressed=true] { background: var(--active); }
-        .dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: #608569; margin-right: 8px; }
-        .dot.high { background: #ca8751; }
+        .agenda-foot button[aria-pressed=true] { background: var(--soft); }
+
         .list-foot { text-align: right; margin-top: 8px; }
-        #empty, #error { padding: 20px; border-radius: 10px; background: var(--card); border: 1px dashed var(--edge); text-align: center; color: var(--muted); }
-        #error { color: var(--bad); margin-bottom: 10px; }
+        #empty, #error { padding: 20px; border-radius: 10px; background: var(--surface); border: 1px solid var(--edge); text-align: center; color: var(--muted); }
+        #error { color: var(--danger); margin-bottom: 10px; }
         footer { margin-top: 26px; color: var(--muted); font-size: 11px; }
-        dialog { width: min(420px,calc(100% - 26px)); padding: 18px; border: 1px solid var(--edge); border-radius: 14px; background: var(--card); color: var(--ink); box-shadow: 0 16px 45px #172e2440; }
-        dialog::backdrop { background: #101d1699; }
+        dialog { width: min(420px,calc(100% - 26px)); padding: 18px; border: 1px solid var(--edge); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 16px 45px #11111126; }
+        dialog::backdrop { background: #12121466; }
         dialog .bar { display: flex; justify-content: space-between; align-items: center; }
         dialog h2 { font-size: 19px; }
         dialog .text-btn { font-size: 14px; }
         dialog .card { display: grid; gap: 8px; margin-top: 14px; }
         @media (max-width: 880px) {
-            .workspace { grid-template-columns: minmax(0,1fr) 255px; gap: 18px; }
-            #agenda { padding: 14px; }
+            .workspace { grid-template-columns: minmax(0,1fr) 246px; gap: 22px; }
+            #agenda { padding-left: 16px; }
         }
         @media (max-width: 740px) {
-            .workspace { grid-template-columns: 1fr; margin-top: 18px; gap: 24px; }
-            .nav-inner { height: 48px; }
-            .brand { font-size: 22px; }
-            .brand-mark { width: 25px; height: 26px; font-size: 18px; }
-            .nav-links { font-size: 13px; gap: 14px; }
-            .app { padding-top: 12px; }
-            .hero { grid-template-columns: minmax(0,1fr) 106px; gap: 10px; padding: 16px; }
-            .headline h2 { font-size: clamp(21px,5.8vw,27px); }
-            .hero-actions { gap: 4px 9px; margin-top: 4px; }
-            .hero-actions button { font-size: 13px; }
-            .hero-actions button::before { width: 5px; height: 5px; margin-right: 4px; }
-            .hero-progress { column-gap: 4px; }
-            .progress-label { font-size: 12px; }
-            .rate { font-size: 20px; }
-            .rate span, .hero-progress p { font-size: 12px; }
-            .section-head h2, .agenda-title h2 { font-size: 21px; }
+            .workspace { grid-template-columns: 1fr; margin-top: 19px; gap: 28px; }
+            .nav-inner { height: 46px; }
+            .nav-links { gap: 14px; }
+            .hero { grid-template-columns: minmax(0,1fr) 100px; gap: 14px; padding: 19px 0 16px; }
+            .headline h2 { font-size: 30px; gap: 5px; }
+            .hero-actions { gap: 4px 10px; margin-top: 5px; }
+            .hero-actions button, .progress-label { font-size: 12px; }
+            .hero-progress { grid-template-columns: 1fr; gap: 4px; text-align: right; }
+            .hero-progress .rate { grid-row: 1; font-size: 18px; }
+            .hero-progress .meter { grid-row: 2; }
+            .hero-progress .progress-label { grid-row: 3; }
+            .section-head h2, .agenda-title h2 { font-size: 20px; }
             .search input { width: 81px; }
             #todo-form { margin: 10px 0 6px; }
-            #todo-list { padding-inline: 12px; }
             #todo-list li { gap: 8px; padding: 11px 0; }
             .title { font-size: 18px; }
             #filters button { padding-inline: 6px; }
-            #agenda { padding: 16px; }
+            #agenda { border-left: 0; border-top: 1px solid var(--edge); padding: 18px 0 0; }
         }
         @media (max-width: 380px) {
-            .hero { grid-template-columns: minmax(0,1fr) 88px; padding: 13px 12px; gap: 6px; }
-            .hero-progress { grid-template-columns: 1fr; gap: 0; }
-            .hero-progress p { font-size: 11px; }
+            .hero { grid-template-columns: minmax(0,1fr) 82px; gap: 7px; }
+            .hero-progress { gap: 3px; }
             .tools { gap: 0; }
             #filters button, .tools button, .sort select { padding-inline: 3px; }
             .quick { gap: 4px; }
@@ -194,24 +185,23 @@
 <body>
 <nav class="nav" aria-label="페이지 이동">
     <div class="nav-inner">
-        <h1><a class="brand" href="#summary"><span class="brand-mark" aria-hidden="true"></span>To-Do</a></h1>
+        <h1><a class="brand" href="#summary">To-Do</a></h1>
         <div class="nav-links"><a href="#tasks">할 일 목록</a><a href="#agenda">주간 일정</a></div>
     </div>
 </nav>
 <main class="app">
     <section id="summary" class="hero" aria-label="할 일 현황">
         <div class="headline">
-            <h2 id="today"></h2>
+            <h2><span id="today"></span> <span id="weekday"></span></h2>
             <div class="hero-actions">
                 <button type="button" data-filter="today">오늘 마감 <b id="stat-today">0</b>건</button>
                 <button type="button" data-filter="overdue">기한 지남 <b id="stat-overdue">0</b>건</button>
             </div>
         </div>
         <div class="hero-progress">
-            <div class="progress-label">달성률</div>
+            <p class="progress-label">완료 <b id="stat-completed">0</b> / <span id="stat-total">0</span></p>
             <div class="rate"><b id="stat-rate">0</b><span>%</span></div>
             <div class="meter" role="progressbar" aria-label="완료율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="stat-meter"><span></span></div>
-            <p>전체 <b id="stat-total">0</b>건 중 <b id="stat-completed">0</b>건 완료</p>
         </div>
     </section>
     <div class="workspace">
@@ -219,6 +209,7 @@
             <div class="section-head">
                 <div class="section-name">
                     <h2 id="tasks-heading" tabindex="-1">할 일 목록</h2>
+                    <button id="scope" type="button" hidden></button>
                     <p id="count" aria-live="polite"></p>
                 </div>
                 <label class="search">
@@ -254,18 +245,17 @@
                 </div>
             </div>
             <div id="tag-filters" role="group" aria-label="태그 필터" hidden></div>
-            <button id="scope" type="button" hidden></button>
             <p id="error" role="alert" hidden></p>
             <ul id="todo-list"></ul><p id="empty" hidden></p>
             <div class="list-foot"><button type="button" id="clear-done" class="text-btn danger" hidden>완료 항목 삭제</button></div>
         </section>
         <aside id="agenda" aria-labelledby="agenda-heading">
-            <div class="agenda-title"><span class="calendar-icon" aria-hidden="true"></span><h2 id="agenda-heading">주간 일정</h2></div>
+            <div class="agenda-title"><h2 id="agenda-heading">주간 일정</h2></div>
             <div class="week-controls"><span id="week-range" aria-live="polite"></span><div><button type="button" id="prev-week" aria-label="이전 주">‹</button><button type="button" id="current-week">이번 주</button><button type="button" id="next-week" aria-label="다음 주">›</button></div></div>
             <div id="week-days" role="group" aria-label="날짜별 미완료 할 일"></div>
             <div class="agenda-foot">
-                <button type="button" data-filter="high"><span><i class="dot high"></i>높은 우선순위</span><b id="stat-high">0</b></button>
-                <button type="button" data-filter="active"><span><i class="dot"></i>전체 미완료</span><b id="stat-active">0</b></button>
+                <button type="button" data-filter="high"><span>높은 우선순위</span><b id="stat-high">0</b></button>
+                <button type="button" data-filter="active"><span>전체 미완료</span><b id="stat-active">0</b></button>
             </div>
         </aside>
     </div>
@@ -473,8 +463,8 @@
                 $("tasks-heading").focus();
               },
             }, el("span", { className: "day-num", textContent: date.getDate() }),
-               el("span", {}, el("span", { className: "day-name", textContent: isToday ? "오늘 · " + weekday : weekday }),
-                 el("span", { className: "day-task", textContent: entry?.first.title ?? "—" })),
+               el("span", { className: "day-name", textContent: weekday.slice(0, 1) }),
+               el("span", { className: "day-task", textContent: entry?.first.title ?? "—" }),
                el("span", { className: "day-count", textContent: entry ? entry.count + "건" : "" }));
             if (isToday) day.setAttribute("aria-current", "date");
             day.dataset.date = key;
@@ -555,8 +545,9 @@
               el("span", { className: todo.completed ? "title done" : "title" }, ...highlight(todo.title)));
             const body = el("div", { className: "body" }, content);
             if (todo.description) body.append(el("span", { className: "desc", textContent: todo.description }));
-            const metadata = el("div", { className: "metadata" }, badge(todo.priority));
+            const metadata = el("div", { className: "metadata" });
             if (todo.due_date) metadata.append(dueLabel(todo));
+            metadata.append(badge(todo.priority));
             if (todo.tags.length) {
               metadata.append(el("div", { className: "tags" }, ...todo.tags.map((tag) =>
                 el("button", { type: "button", className: "tag", textContent: "#" + tag, onclick: () => setTagFilter(tag) }))));
@@ -688,7 +679,8 @@
           if (dateKey(weekStart) === currentMonday) weekStart = mondayOf(now);
           currentMonday = dateKey(mondayOf(now));
           displayedDate = dateKey(now);
-          $("today").textContent = now.toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" });
+          $("today").textContent = now.toLocaleDateString("ko-KR", { month: "long", day: "numeric" });
+          $("weekday").textContent = now.toLocaleDateString("ko-KR", { weekday: "long" });
           load();
         }
         document.addEventListener("visibilitychange", () => {
