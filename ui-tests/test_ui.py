@@ -56,7 +56,7 @@ def test_initial_screen(todo_page: Page, shot):
     expect(todo_page.locator("#task-options")).to_be_hidden()
     expect(todo_page.locator("#priority")).to_have_value("medium")           # 우선순위 기본값 = 보통
     expect(todo_page.locator("#sort")).to_have_value("created")
-    expect(todo_page.get_by_placeholder("제목 검색")).to_be_visible()
+    expect(todo_page.get_by_placeholder("제목 또는 #태그 검색")).to_be_visible()
     expect(todo_page.locator("#todo-form button[type=submit]")).to_be_disabled()   # 제목이 비어 있으면 비활성
     expect(todo_page.locator("#filters button[aria-pressed=true]")).to_have_text("전체")
     shot("첫화면")
@@ -175,6 +175,7 @@ def test_search_no_result_message(todo_page: Page, shot):
 
 
 def test_search_combined_with_filter(todo_page: Page, shot):
+    todo_page.set_viewport_size({"width": 390, "height": 844})
     add(todo_page, f"{PREFIX} 필터A")
     done = add(todo_page, f"{PREFIX} 필터B")
     done.get_by_role("checkbox").check()
@@ -226,6 +227,7 @@ def test_edit_priority(todo_page: Page):
 # ---------- 완료 / 필터 ----------
 
 def test_complete_and_filter(todo_page: Page, shot):
+    todo_page.set_viewport_size({"width": 390, "height": 844})
     row = add(todo_page, f"{PREFIX} 완료할 일")
     row.get_by_role("checkbox").check()
     expect(row.locator(".title")).to_have_class(re.compile("done"))
@@ -359,3 +361,54 @@ def test_task_actions_keyboard_and_dismissal(todo_page: Page):
     summary.click()
     todo_page.locator("#search").click()
     expect(row.get_by_role("button", name="삭제")).to_be_hidden()
+
+
+def test_laptop_groups_and_week_chart(todo_page: Page):
+    page = todo_page
+    page.set_viewport_size({"width": 1280, "height": 720})
+    page.clock.set_fixed_time("2026-12-09T12:00:00Z")
+    title = f"{PREFIX} 보드"
+    for name, due, done in [("지연", "2026-12-08", False), ("오늘", "2026-12-09", False),
+                            ("예정", "2026-12-10", False), ("미지정", None, False),
+                            ("완료", "2026-12-09", True)]:
+        page.request.post("/todos", data={"title": title + name, "due_date": due, "completed": done,
+                                          "tags": [PREFIX]})
+    page.reload()
+    page.keyboard.press("/")
+    expect(page.locator("#search")).to_be_focused()
+    page.keyboard.type("#" + PREFIX.upper())
+    for lane, expected in [("now", ["지연", "오늘"]), ("next", ["예정", "미지정"]), ("done", ["완료"])]:
+        rows = page.locator(f".lane.{lane} li")
+        expect(rows.locator(".title")).to_have_text([title + name for name in expected])
+        expect(rows.last).to_be_in_viewport(ratio=1)
+    expect(page.locator("#filters")).to_be_hidden()
+    bar = page.locator('#week-bars [aria-current="date"]')
+    bar.click()
+    expect(page.locator("#todo-list li .title")).to_have_text([title + "오늘"])
+    bar.click()
+    row = item(page, title + "지연")
+    row.get_by_role("checkbox").check()
+    expect(page.locator(".lane.done")).to_contain_text(title + "지연")
+    page.set_viewport_size({"width": 390, "height": 844})
+    expect(page.locator("#filters")).to_be_visible()
+    expect(page.locator("#todo-list li")).to_have_count(5)
+
+
+def test_quick_due_buttons_share_the_form_date(todo_page: Page):
+    page = todo_page
+    page.set_viewport_size({"width": 1280, "height": 720})
+    page.clock.set_fixed_time("2026-12-31T12:00:00Z")
+    tomorrow = page.get_by_role("button", name="내일", exact=True)
+    tomorrow.click()
+    expect(page.locator("#due")).to_have_value("2027-01-01")
+    tomorrow.click()
+    expect(page.locator("#due")).to_have_value("")
+    page.locator("#options-toggle").click()
+    page.fill("#due", "2026-12-31")
+    expect(page.get_by_role("button", name="오늘", exact=True)).to_have_attribute("aria-pressed", "true")
+    tomorrow.click()
+    title = f"{PREFIX} 새해 마감"
+    page.fill("#title", title)
+    page.locator("#title").press("Enter")
+    expect(item(page, title).locator("time")).to_have_attribute("datetime", "2027-01-01")
+    expect(tomorrow).to_have_attribute("aria-pressed", "false")
