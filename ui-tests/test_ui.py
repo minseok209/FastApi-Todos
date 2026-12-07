@@ -9,7 +9,7 @@ import re
 import uuid
 
 import pytest
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Locator, Page, expect
 
 PREFIX = f"ui-{uuid.uuid4().hex[:6]}"
 
@@ -26,7 +26,7 @@ def todo_page(page: Page):
 def add(page: Page, title, description="", due="", priority="medium"):
     page.fill("#title", title)
     if description or due or priority != "medium":
-        page.locator("#task-options summary").click()
+        page.locator("#options-toggle").click()
         page.fill("#description", description)
         page.fill("#due", due)
         page.select_option("#priority", priority)
@@ -34,6 +34,11 @@ def add(page: Page, title, description="", due="", priority="medium"):
     row = item(page, title)
     expect(row).to_be_visible()
     return row
+
+
+def choose_action(row: Locator, label: str):
+    row.locator("summary").click()
+    row.get_by_role("button", name=label, exact=True).click()
 
 
 def item(page: Page, title):
@@ -67,7 +72,8 @@ def test_mobile_layout_has_no_horizontal_scroll(todo_page: Page, shot):
 def test_add_todo(todo_page: Page, shot):
     row = add(todo_page, f"{PREFIX} 보고서 작성", "5주차 과제", "2099-10-06")
     expect(row).to_contain_text("5주차 과제")
-    expect(row).to_contain_text("마감 2099-10-06")
+    expect(row.locator("time")).to_have_attribute("datetime", "2099-10-06")
+    expect(row).to_contain_text("2099-10-06 마감")
     expect(todo_page.locator("#title")).to_have_value("")                    # 입력칸 초기화
     expect(todo_page.get_by_role("button", name="추가")).to_be_disabled()
     shot("추가완료")
@@ -75,7 +81,7 @@ def test_add_todo(todo_page: Page, shot):
 
 def test_add_button_disabled_without_title(todo_page: Page, shot):
     expect(todo_page.locator("#description")).to_be_hidden()
-    todo_page.locator("#task-options summary").click()
+    todo_page.locator("#options-toggle").click()
     todo_page.fill("#description", "제목 없이 설명만")
     expect(todo_page.get_by_role("button", name="추가")).to_be_disabled()
     todo_page.fill("#title", "   ")                                          # 공백만 입력
@@ -96,7 +102,7 @@ def test_duplicate_todo_preserves_details_and_resets_completion(todo_page: Page,
         "completed": True,
     }).json()
     todo_page.reload()
-    item(todo_page, title).get_by_role("button", name="복제").click()
+    choose_action(item(todo_page, title), "복제")
 
     duplicate_title = title[:95] + " (복사)"
     row = item(todo_page, duplicate_title)
@@ -115,7 +121,7 @@ def test_duplicate_todo_preserves_details_and_resets_completion(todo_page: Page,
 
 def test_overdue_label(todo_page: Page, shot):
     row = add(todo_page, f"{PREFIX} 지난 마감", due="2020-01-01")
-    expect(row.locator(".due")).to_have_text("마감 2020-01-01 · 기한 지남")
+    expect(row.locator(".due")).to_have_text("2020-01-01 기한 지남")
     expect(row.locator(".due")).to_have_class(re.compile("overdue"))
     shot("기한지남")
 
@@ -135,7 +141,7 @@ def test_search_filters_by_title_and_shows_count(todo_page: Page, shot):
     shot("검색결과")
 
     todo_page.fill("#search", "")                                            # 검색어 지우면 원래대로
-    expect(todo_page.locator("#count")).to_have_text(re.compile(r"^\d+ / 전체 \d+개$"))
+    expect(todo_page.locator("#count")).to_have_text(re.compile(r"^전체 \d+개$"))
     expect(item(todo_page, f"{PREFIX} 장보기")).to_be_visible()
 
 
@@ -186,7 +192,7 @@ def test_sort_by_priority(todo_page: Page, shot):
 
 def test_edit_priority(todo_page: Page):
     row = add(todo_page, f"{PREFIX} 우선순위 변경")
-    row.get_by_role("button", name="편집").click()
+    choose_action(row, "편집")
     expect(todo_page.locator("#edit-priority")).to_have_value("medium")
     todo_page.select_option("#edit-priority", "low")
     todo_page.locator("#edit-dialog").get_by_role("button", name="저장").click()
@@ -212,7 +218,7 @@ def test_complete_and_filter(todo_page: Page, shot):
 
 def test_edit_todo_with_sheet(todo_page: Page, shot):
     row = add(todo_page, f"{PREFIX} 수정 전", "원래 설명")
-    row.get_by_role("button", name="편집").click()
+    choose_action(row, "편집")
     dialog = todo_page.locator("#edit-dialog")
     expect(dialog).to_be_visible()
     expect(todo_page.locator("#edit-title")).to_have_value(f"{PREFIX} 수정 전")
@@ -229,7 +235,7 @@ def test_edit_todo_with_sheet(todo_page: Page, shot):
 
 def test_edit_cancel_keeps_original(todo_page: Page):
     row = add(todo_page, f"{PREFIX} 취소 테스트")
-    row.get_by_role("button", name="편집").click()
+    choose_action(row, "편집")
     todo_page.fill("#edit-title", "바뀌면 안 됨")
     todo_page.get_by_role("button", name="취소").click()
     expect(todo_page.locator("#edit-dialog")).to_be_hidden()
@@ -242,11 +248,11 @@ def test_delete_confirm_and_dismiss(todo_page: Page, shot):
     row = add(todo_page, f"{PREFIX} 삭제할 일")
 
     todo_page.once("dialog", lambda d: d.dismiss())                         # 확인창에서 취소
-    row.get_by_role("button", name="삭제").click()
+    choose_action(row, "삭제")
     expect(row).to_be_visible()
 
     todo_page.once("dialog", lambda d: d.accept())                          # 확인창에서 확인
-    row.get_by_role("button", name="삭제").click()
+    choose_action(row, "삭제")
     expect(item(todo_page, f"{PREFIX} 삭제할 일")).to_have_count(0)
     shot("삭제완료")
 
@@ -305,6 +311,22 @@ def test_today_and_priority_shortcuts_with_search_and_tags(todo_page: Page):
     expect(item(page, title + "보통")).to_be_visible()
     page.locator("[data-filter=high]").click()
     expect(item(page, title + "내일")).to_be_visible()
+    page.locator("#tags-toggle").click()
     page.locator("#tag-filters").get_by_role("button", name=re.compile("바로가기")).click()
     expect(page.locator("#todo-list li")).to_have_count(1)
     expect(item(page, title + "오늘")).to_be_visible()
+
+
+def test_task_actions_keyboard_and_dismissal(todo_page: Page):
+    row = add(todo_page, f"{PREFIX} 메뉴 확인")
+    summary = row.locator("summary")
+    expect(row.get_by_role("button", name="삭제")).to_be_hidden()
+    summary.focus()
+    summary.press("Enter")
+    expect(row.get_by_role("button", name="편집")).to_be_visible()
+    summary.press("Escape")
+    expect(summary).to_be_focused()
+    expect(row.get_by_role("button", name="편집")).to_be_hidden()
+    summary.click()
+    todo_page.locator("#title").click()
+    expect(row.get_by_role("button", name="삭제")).to_be_hidden()

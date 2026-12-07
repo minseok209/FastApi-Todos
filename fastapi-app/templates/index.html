@@ -29,91 +29,93 @@
         input::placeholder { color: var(--muted); opacity: 1; }
         .nav { border-bottom: 1px solid var(--edge); background: var(--card); }
         .nav-inner, .app { max-width: 1176px; margin: auto; padding-inline: clamp(15px, 4vw, 48px); }
-        .nav-inner, .nav-links, .brand, .section-head, .search, .quick, .list-head, .week-controls, .week-controls div, .agenda-title { display: flex; align-items: center; }
-        .nav-inner { height: 63px; justify-content: space-between; }
+        .nav-inner, .nav-links, .brand, .section-head, .search, .quick, .week-controls, .week-controls div, .agenda-title { display: flex; align-items: center; }
+        .nav-inner { height: 54px; justify-content: space-between; }
         .brand { gap: 9px; font-size: 25px; letter-spacing: -.07em; line-height: 1; font-weight: 750; }
         .brand-mark { display: grid; place-items: center; width: 29px; height: 31px; color: #e2f1bb; background: #245642; border-radius: 7px 7px 10px 7px; font-size: 21px; }
         .brand-mark::before { content: "✓"; }
         .nav-links { gap: 22px; color: var(--muted); font-size: 13px; font-weight: 650; }
         .nav-links a { padding-block: 10px; }
         .nav-links a:hover { color: var(--accent); }
-        .app { padding-top: 25px; padding-bottom: 28px; }
-        .hero { background-color: #214d3e; color: #f7f9e9; border-radius: 18px; padding: 29px 36px; min-height: 171px; display: grid; align-items: center; grid-template-columns: 1.65fr .75fr .7fr; gap: 28px; position: relative; isolation: isolate; overflow: hidden; }
-        .hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(90deg, transparent 45%, #cadea510), repeating-linear-gradient(0deg, transparent, transparent 23px, #c4dfb608 23px, #c4dfb608 24px), repeating-linear-gradient(90deg, transparent, transparent 23px, #c4dfb608 23px, #c4dfb608 24px); }
-        .date { font-size: 13px; font-weight: 600; color: #cee0cc; }
-        .headline h2 { font-size: clamp(32px, 4vw, 50px); line-height: 1.2; letter-spacing: -.065em; margin: 5px 0 14px; }
-        .hero-actions { display: flex; gap: 7px; flex-wrap: wrap; }
-        .hero-actions button { padding: 4px 11px; border: 1px solid #729183; border-radius: 16px; color: #eff6df; font-size: 12px; }
-        .hero-actions button:first-child { background: #dcebaa; border-color: #dcebaa; color: #243d2e; }
-        .hero-actions button:hover, .hero-actions button[aria-pressed=true] { box-shadow: 0 0 0 2px #dcebaa; }
-        .hero-progress { min-width: 0; max-width: 182px; }
-        .progress-label, .hero-progress p { color: #dae6d9; font-size: 12px; }
-        .rate { font-variant-numeric: tabular-nums; font-size: 39px; line-height: 1.2; letter-spacing: -.06em; }
-        .rate span { font-size: .57em; margin-left: 2px; }
-        .meter { height: 5px; background: #537466; margin: 7px 0; border-radius: 4px; overflow: hidden; }
-        .meter span { display: block; height: 100%; background: #d7ee9b; width: 0; }
-        .paper-art { position: relative; width: 125px; height: 105px; justify-self: center; transform: rotate(10deg); }
-        .sheet { position: absolute; inset: 0 8px 0 12px; border-radius: 5px; }
-        .sheet.back { background: #8baf85; transform: rotate(-19deg) translate(-9px, 3px); }
-        .sheet.front { background: #eef0d9; box-shadow: 3px 5px 0 #173d2e44; display: grid; grid-template-columns: 14px 1fr; gap: 8px 7px; align-content: center; padding: 14px; }
-        .rule { grid-column: span 2; width: 53%; height: 4px; background: #56705a; border-radius: 2px; }
-        .tick { width: 12px; height: 12px; border: 1.4px solid #688371; border-radius: 3px; font: 12px/10px system-ui; color: #35593c; }
-        .line { align-self: center; height: 2px; background: #bbc6a9; }
-        .clip { position: absolute; right: 13px; top: -9px; height: 25px; width: 9px; border: 2px solid #bd9252; border-radius: 5px; }
-        .workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(265px,.45fr); align-items: start; gap: clamp(18px,3vw,38px); margin-top: 28px; }
+        .app { padding-top: 18px; padding-bottom: 28px; }
+        .hero { background: #204b3f; color: #fffef5; border-radius: 14px; padding: 20px 26px; display: grid; grid-template-columns: minmax(0,1fr) minmax(135px,205px); align-items: center; gap: 22px; }
+        .headline h2 { word-break: keep-all; font-size: clamp(24px, 2.7vw, 34px); line-height: 1.25; letter-spacing: -.045em; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 5px; }
+        .hero-actions button { padding: 3px 0; color: #edf5df; font-size: 14px; }
+        .hero-actions button::before { content: ""; display: inline-block; width: 7px; height: 7px; background: #d2e8aa; border-radius: 50%; margin: 0 6px 1px 0; }
+        .hero-actions button + button::before { background: #edb8a5; }
+        .hero-actions button:hover, .hero-actions button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 4px; }
+        .hero-progress { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 8px; }
+        .progress-label { white-space: nowrap; font-weight: 600; font-size: 14px; }
+        .rate { font-size: 25px; line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
+        .rate span { font-size: 15px; }
+        .hero-progress p { grid-column: 1/-1; font-size: 13px; color: #dce7dd; }
+        .meter { grid-column: 1/-1; height: 5px; background: #4c6e60; margin: 3px 0; border-radius: 4px; overflow: hidden; }
+        .meter span { display: block; height: 100%; background: #d7eead; width: 0; }
+        .workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(265px,.45fr); align-items: start; gap: clamp(22px,3vw,36px); margin-top: 24px; }
         #tasks, #agenda { min-width: 0; scroll-margin-top: 14px; }
-        .section-head, .list-head, .week-controls { justify-content: space-between; gap: 10px; }
-        .section-head h2, .agenda-title h2 { font-size: 23px; line-height: 1.25; letter-spacing: -.055em; }
+        .section-head, .week-controls { justify-content: space-between; gap: 10px; }
+        .section-head h2, .agenda-title h2 { font-size: 23px; line-height: 1.3; letter-spacing: -.045em; }
         .search { gap: 7px; color: var(--muted); }
         .search-icon { width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 50%; position: relative; margin-left: 4px; }
         .search-icon::after { content: ""; position: absolute; width: 6px; height: 1.5px; background: currentColor; transform: rotate(45deg); right: -4px; bottom: -2px; }
         .search input { width: 100px; padding: 6px; background: transparent; border: 0; font-size: 13px; }
-        #todo-form { border: 1px solid var(--edge); border-radius: 12px; background: var(--card); padding: 10px 13px; margin: 13px 0 15px; box-shadow: var(--shadow); }
-        .quick { gap: 9px; }
-        .plus { font-size: 23px; font-weight: 350; color: var(--accent); }
-        .quick input { flex: 1; border: 0; background: transparent; padding: 7px 0; font-size: 15px; }
-        .primary { color: #fff; background: #245c45; border-radius: 8px; font-weight: 650; padding: 7px 18px; }
-        .primary:disabled { color: var(--muted); background: var(--soft); }
-        summary { display: list-item; width: fit-content; font-size: 12px; color: var(--muted); padding: 4px 2px 0; }
-        .fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 12px; }
-        .fields label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+        .section-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 9px; min-width: 0; }
+        #count { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+        .search { flex: 0 0 auto; }
+        #todo-form { margin: 14px 0 10px; border: 1px solid var(--edge); border-radius: 9px; background: var(--card); padding: 6px 8px 6px 13px; }
+        .quick { gap: 8px; }
+        .plus { font-size: 22px; color: var(--accent); }
+        .quick input { flex: 1; border: 0; background: transparent; padding: 5px 0; font-size: 16px; }
+        .option-button, .tools button, .sort select { font-size: 13px; background: transparent; color: var(--muted); border: 0; }
+        .option-button, .primary { padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+        .option-button[aria-expanded=true], .tools button[aria-expanded=true] { background: var(--active); color: var(--accent); }
+        .primary { background: #245c45; color: white; font-weight: 650; }
+        .primary:disabled { background: var(--soft); color: var(--muted); }
+        .fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; padding: 12px 3px 6px; }
+        .fields label { display: grid; gap: 4px; color: var(--muted); font-size: 13px; }
         .fields .wide { grid-column: 1/-1; }
         .fields input, .fields select { width: 100%; color: var(--ink); }
-        #added-status:not(:empty) { margin: -4px 0 9px; color: var(--accent); font-size: 12px; overflow-wrap: anywhere; }
-        #filters, #tag-filters, .tags, .list-status { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
-        #filters { border-bottom: 1px solid var(--edge); gap: 4px; }
-        #filters button { padding: 6px 11px 9px; font-size: 14px; color: var(--muted); border-bottom: 2px solid transparent; }
-        #filters button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); font-weight: 720; }
-        #tag-filters { margin-top: 10px; }
-        .tag, #scope { font-size: 12px; color: var(--muted); border-radius: 5px; background: var(--soft); padding: 2px 7px; overflow-wrap: anywhere; }
+        #added-status:not(:empty) { margin: 4px 0; color: var(--accent); font-size: 13px; overflow-wrap: anywhere; }
+        .toolbar, #filters, .tools, #tag-filters, .metadata, .tags { display: flex; align-items: center; flex-wrap: wrap; }
+        .toolbar { justify-content: space-between; gap: 2px 8px; border-bottom: 1px solid var(--edge); }
+        #filters { gap: 1px; }
+        #filters button { padding: 7px 9px; font-size: 14px; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; }
+        #filters button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); font-weight: 700; }
+        .tools { gap: 4px; margin-left: auto; }
+        .tools button, .sort select { padding: 5px; border-radius: 5px; }
+        .tools button { overflow-wrap: anywhere; }
+        #tag-filters { gap: 4px; margin-top: 8px; }
+        .tag, #scope { font-size: 13px; border-radius: 5px; background: var(--soft); color: var(--muted); padding: 2px 6px; overflow-wrap: anywhere; }
         .tag small { margin-left: 4px; }
-        #scope, .tag[aria-pressed=true] { color: var(--accent); background: var(--active); font-weight: 650; }
-        .list-head { margin: 9px 0; }
-        #count, .sort select { color: var(--muted); font-size: 12px; }
-        .sort select { border: none; padding: 3px 1px; background: transparent; }
-        #todo-list { padding: 0; margin: 0; list-style: none; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); overflow: clip; }
+        #scope { margin: 8px 0 0; }
+        #scope, .tag[aria-pressed=true] { color: var(--accent); background: var(--active); }
+        #todo-list { padding: 0 16px; margin: 10px 0 0; list-style: none; border: 1px solid var(--edge); border-radius: 10px; background: var(--card); }
         #todo-list:empty { display: none; }
-        #todo-list li { display: flex; align-items: flex-start; gap: 10px; padding: 14px 15px; }
+        #todo-list li { display: grid; grid-template-columns: 20px minmax(0,1fr) 32px; align-items: start; gap: 10px; padding: 13px 0; }
         #todo-list li + li { border-top: 1px solid var(--edge); }
-        input[type=checkbox] { width: 19px; height: 19px; flex: 0 0 auto; margin: 2px 0 0; accent-color: #346746; cursor: pointer; }
-        .body, .content { min-width: 0; }
-        .body { flex: 1; }
-        .content { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; }
-        .title { font-weight: 670; font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+        input[type=checkbox] { appearance: none; width: 19px; height: 19px; border: 1.5px solid var(--muted); border-radius: 6px; margin: 4px 0 0; background: var(--card); cursor: pointer; }
+        input[type=checkbox]:checked { background: #28644e; border-color: #28644e; }
+        input[type=checkbox]:checked::after { content: ""; display: block; width: 4px; height: 8px; margin: 2px auto; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+        .title { font-weight: 680; font-size: 19px; line-height: 1.35; letter-spacing: -.025em; overflow-wrap: anywhere; }
         .title.done { color: var(--muted); text-decoration: line-through; }
-        .badge { flex: none; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--soft); color: var(--muted); }
-        .badge.high { background: var(--bad-bg); color: var(--bad); }
-        .badge.low { background: var(--active); color: var(--accent); }
-        .desc { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; margin: 3px 0; }
-        .row-foot, .metadata, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 7px; }
-        .row-foot { justify-content: space-between; margin-top: 4px; }
-        .metadata { min-width: 0; }
-        .due { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+        .desc { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 2px; overflow-wrap: anywhere; }
+        .metadata { gap: 2px 9px; margin-top: 5px; font-size: 13px; color: var(--muted); }
+        .due { font-variant-numeric: tabular-nums; }
         .due.soon { color: var(--gold); }
         .due.overdue { color: var(--bad); }
-        .tags .tag { background: transparent; padding: 0 2px; font-size: 11px; }
-        .actions { margin-left: auto; gap: 1px; }
-        .text-btn { color: var(--muted); border-radius: 5px; font-size: 12px; padding: 3px 6px; }
+        .badge { border-radius: 4px; padding: 0 5px; background: var(--soft); font-size: 12px; line-height: 1.55; font-weight: 600; }
+        .badge.high { background: var(--bad-bg); color: var(--bad); }
+        .badge.low { background: var(--active); color: var(--accent); }
+        .tags { gap: 4px; min-width: 0; }
+        .tags .tag { background: transparent; padding: 0; }
+        .actions { position: relative; justify-self: end; }
+        .actions summary { display: grid; place-items: center; width: 32px; height: 32px; list-style: none; font: bold 20px/1 system-ui; border-radius: 6px; color: var(--muted); }
+        .actions summary::-webkit-details-marker { display: none; }
+        .actions summary:hover, .actions[open] summary { background: var(--soft); }
+        .action-list { position: absolute; z-index: 2; right: 0; top: 100%; min-width: 88px; display: grid; padding: 4px; border: 1px solid var(--edge); border-radius: 8px; background: var(--card); box-shadow: 0 3px 12px #172e241a; }
+        .action-list .text-btn { text-align: left; min-height: 32px; }
+        .text-btn { color: var(--muted); border-radius: 5px; font-size: 14px; padding: 5px 8px; }
         .text-btn:hover, .tag:hover, .week-controls button:hover, .agenda-foot button:hover { background: var(--soft); }
         .danger { color: var(--bad); }
         mark { background: #f1db88; color: #293625; border-radius: 2px; }
@@ -122,7 +124,7 @@
         .agenda-title h2 { font-size: 21px; }
         .calendar-icon { width: 18px; height: 17px; border: 1.8px solid var(--accent); border-radius: 3px; background: linear-gradient(to bottom,transparent 4px,var(--accent) 4px,var(--accent) 5.5px,transparent 5.5px); }
         .week-controls { margin: 14px 0 8px; color: var(--muted); }
-        #week-range { font-size: 12px; font-weight: 650; }
+        #week-range { font-size: 13px; font-weight: 650; }
         .week-controls button { border: 1px solid var(--edge); border-radius: 5px; min-height: 28px; padding: 0 6px; font-size: 12px; }
         .week-controls div { gap: 3px; }
         #prev-week, #next-week { font: 20px/1 system-ui; min-width: 25px; }
@@ -131,10 +133,10 @@
         .day:hover, .day[aria-pressed=true] { border-color: var(--accent); }
         .day.current { background: var(--active); }
         .day-num { font-size: 18px; line-height: 1; font-weight: 650; text-align: center; font-variant-numeric: tabular-nums; }
-        .day-name { display: block; color: var(--muted); font-size: 10px; line-height: 1.35; }
-        .day-task { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; }
-        .day.quiet .day-task { font-weight: 400; color: var(--muted); }
-        .day-count { font-weight: 650; font-size: 11px; color: var(--accent); }
+        .day-name { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
+        .day-task { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
+        .day.quiet .day-task { color: var(--muted); font-weight: 400; }
+        .day-count { font-weight: 650; font-size: 13px; color: var(--accent); }
         .agenda-foot { margin-top: 11px; padding-top: 8px; border-top: 1px solid var(--edge); }
         .agenda-foot button { width: 100%; border-radius: 6px; padding: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
         .agenda-foot button[aria-pressed=true] { background: var(--active); }
@@ -150,32 +152,42 @@
         dialog h2 { font-size: 19px; }
         dialog .text-btn { font-size: 14px; }
         dialog .card { display: grid; gap: 8px; margin-top: 14px; }
-        @media (max-width: 790px) {
-            .workspace { grid-template-columns: minmax(0,1fr) 250px; gap: 15px; }
-            .paper-art { transform: rotate(10deg) scale(.85); }
-            .hero { padding: 22px; }
-            #agenda { padding: 12px; }
+        @media (max-width: 880px) {
+            .workspace { grid-template-columns: minmax(0,1fr) 255px; gap: 18px; }
+            #agenda { padding: 14px; }
         }
-        @media (max-width: 660px) {
-            .workspace { grid-template-columns: 1fr; margin-top: 19px; gap: 22px; }
-            .nav-inner { height: 50px; }
-            .nav-links { font-size: 12px; gap: 16px; }
-            .app { padding-top: 13px; }
-            .hero { grid-template-columns: minmax(0,1fr) minmax(76px,.40fr); gap: 12px; min-height: 0; padding: 18px 16px; border-radius: 13px; }
-            .headline h2 { font-size: 30px; margin: 4px 0 9px; }
-            .hero-actions { gap: 5px; }
-            .hero-actions button { font-size: 11px; padding: 4px 6px; }
-            .hero-actions button span { display: none; }
-            .hero-progress p { font-size: 10px; }
-            .paper-art { display: none; }
-            .rate { font-size: 31px; }
-            .date, .progress-label { font-size: 11px; }
-            .section-head h2, .agenda-title h2 { font-size: 20px; }
-            #todo-form { margin: 9px 0; }
-            #todo-list li { padding: 11px; }
-            .text-btn { min-height: 28px; }
-            #agenda { padding: 15px; }
-            .day { padding: 7px; }
+        @media (max-width: 740px) {
+            .workspace { grid-template-columns: 1fr; margin-top: 18px; gap: 24px; }
+            .nav-inner { height: 48px; }
+            .brand { font-size: 22px; }
+            .brand-mark { width: 25px; height: 26px; font-size: 18px; }
+            .nav-links { font-size: 13px; gap: 14px; }
+            .app { padding-top: 12px; }
+            .hero { grid-template-columns: minmax(0,1fr) 106px; gap: 10px; padding: 16px; }
+            .headline h2 { font-size: clamp(21px,5.8vw,27px); }
+            .hero-actions { gap: 4px 9px; margin-top: 4px; }
+            .hero-actions button { font-size: 13px; }
+            .hero-actions button::before { width: 5px; height: 5px; margin-right: 4px; }
+            .hero-progress { column-gap: 4px; }
+            .progress-label { font-size: 12px; }
+            .rate { font-size: 20px; }
+            .rate span, .hero-progress p { font-size: 12px; }
+            .section-head h2, .agenda-title h2 { font-size: 21px; }
+            .search input { width: 81px; }
+            #todo-form { margin: 10px 0 6px; }
+            #todo-list { padding-inline: 12px; }
+            #todo-list li { gap: 8px; padding: 11px 0; }
+            .title { font-size: 18px; }
+            #filters button { padding-inline: 6px; }
+            #agenda { padding: 16px; }
+        }
+        @media (max-width: 380px) {
+            .hero { grid-template-columns: minmax(0,1fr) 88px; padding: 13px 12px; gap: 6px; }
+            .hero-progress { grid-template-columns: 1fr; gap: 0; }
+            .hero-progress p { font-size: 11px; }
+            .tools { gap: 0; }
+            #filters button, .tools button, .sort select { padding-inline: 3px; }
+            .quick { gap: 4px; }
         }
     </style>
 </head>
@@ -189,48 +201,60 @@
 <main class="app">
     <section id="summary" class="hero" aria-label="할 일 현황">
         <div class="headline">
-            <p class="date" id="today"></p>
-            <h2>오늘의 플래너</h2>
+            <h2 id="today"></h2>
             <div class="hero-actions">
-                <button type="button" data-filter="today">오늘 마감 <b id="stat-today">0</b>건 <span aria-hidden="true">↗</span></button>
-                <button type="button" data-filter="overdue">기한 지남 <b id="stat-overdue">0</b>건 <span aria-hidden="true">↗</span></button>
+                <button type="button" data-filter="today">오늘 마감 <b id="stat-today">0</b>건</button>
+                <button type="button" data-filter="overdue">기한 지남 <b id="stat-overdue">0</b>건</button>
             </div>
         </div>
         <div class="hero-progress">
-            <div class="progress-label">전체 달성률</div>
+            <div class="progress-label">달성률</div>
             <div class="rate"><b id="stat-rate">0</b><span>%</span></div>
             <div class="meter" role="progressbar" aria-label="완료율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="stat-meter"><span></span></div>
             <p>전체 <b id="stat-total">0</b>건 중 <b id="stat-completed">0</b>건 완료</p>
         </div>
-        <div class="paper-art" aria-hidden="true"><div class="sheet back"></div><div class="sheet front"><i class="clip"></i><i class="rule"></i><i class="tick">✓</i><i class="line"></i><i class="tick">✓</i><i class="line"></i><i class="tick"></i><i class="line"></i></div></div>
     </section>
     <div class="workspace">
         <section id="tasks" aria-labelledby="tasks-heading">
-            <div class="section-head"><h2 id="tasks-heading" tabindex="-1">할 일 목록</h2>
-                <label class="search"><span class="search-icon" aria-hidden="true"></span><input type="search" id="search" placeholder="제목 검색" aria-label="제목 검색" autocomplete="off"></label>
+            <div class="section-head">
+                <div class="section-name">
+                    <h2 id="tasks-heading" tabindex="-1">할 일 목록</h2>
+                    <p id="count" aria-live="polite"></p>
+                </div>
+                <label class="search">
+                    <span class="search-icon" aria-hidden="true"></span>
+                    <input type="search" id="search" placeholder="제목 검색" aria-label="제목 검색" autocomplete="off">
+                </label>
             </div>
             <form id="todo-form" aria-label="새로운 할 일">
-                <div class="quick"><span class="plus" aria-hidden="true">+</span><input type="text" id="title" placeholder="어떤 일을 해야 하나요?" aria-label="새 할 일 제목" maxlength="100" required><button type="submit" class="primary" disabled>추가</button></div>
-                <details id="task-options"><summary>세부 설정</summary>
-                    <div class="fields">
-                        <label class="wide">설명<input type="text" id="description" placeholder="기억해 둘 내용"></label>
-                        <label>마감일<input type="date" id="due"></label>
-                        <label>우선순위<select id="priority"><option value="high">높음</option><option value="medium" selected>보통</option><option value="low">낮음</option></select></label>
-                        <label class="wide">태그<input type="text" id="tags" placeholder="쉼표로 구분"></label>
-                    </div>
-                </details>
+                <div class="quick">
+                    <span class="plus" aria-hidden="true">+</span>
+                    <input type="text" id="title" placeholder="새 할 일 입력" aria-label="새 할 일 제목" maxlength="100" required>
+                    <button type="button" class="option-button" id="options-toggle" aria-expanded="false" aria-controls="task-options">세부 설정</button>
+                    <button type="submit" class="primary" disabled>추가</button>
+                </div>
+                <div class="fields" id="task-options" hidden>
+                    <label class="wide">설명<input type="text" id="description" placeholder="기억해 둘 내용"></label>
+                    <label>마감일<input type="date" id="due"></label>
+                    <label>우선순위<select id="priority"><option value="high">높음</option><option value="medium" selected>보통</option><option value="low">낮음</option></select></label>
+                    <label class="wide">태그<input type="text" id="tags" placeholder="쉼표로 구분"></label>
+                </div>
             </form>
             <p id="added-status" role="status"></p>
-            <div id="filters" role="group" aria-label="To-Do 필터">
-                <button type="button" data-filter="all" aria-pressed="true">전체</button>
-                <button type="button" data-filter="active" aria-pressed="false">미완료</button>
-                <button type="button" data-filter="completed" aria-pressed="false">완료</button>
-                <button type="button" data-filter="overdue" aria-pressed="false">기한 지남</button>
+            <div class="toolbar">
+                <div id="filters" role="group" aria-label="To-Do 필터">
+                    <button type="button" data-filter="all" aria-pressed="true">전체</button>
+                    <button type="button" data-filter="active" aria-pressed="false">미완료</button>
+                    <button type="button" data-filter="completed" aria-pressed="false">완료</button>
+                    <button type="button" data-filter="overdue" aria-pressed="false">기한 지남</button>
+                </div>
+                <div class="tools">
+                    <button type="button" id="tags-toggle" aria-expanded="false" aria-controls="tag-filters" hidden>태그</button>
+                    <label class="sort"><select id="sort" aria-label="정렬"><option value="created">등록순</option><option value="priority">우선순위순</option><option value="due">마감일순</option></select></label>
+                </div>
             </div>
             <div id="tag-filters" role="group" aria-label="태그 필터" hidden></div>
-            <div class="list-head"><div class="list-status"><button id="scope" type="button" hidden></button><p id="count" aria-live="polite"></p></div>
-                <label class="sort"><select id="sort" aria-label="정렬"><option value="created">등록순</option><option value="priority">우선순위순</option><option value="due">마감일순</option></select></label>
-            </div>
+            <button id="scope" type="button" hidden></button>
             <p id="error" role="alert" hidden></p>
             <ul id="todo-list"></ul><p id="empty" hidden></p>
             <div class="list-foot"><button type="button" id="clear-done" class="text-btn danger" hidden>완료 항목 삭제</button></div>
@@ -368,9 +392,20 @@
           render();
         }
 
+        $("tags-toggle").onclick = () => {
+          const toggle = $("tags-toggle");
+          toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+          renderTagFilters();
+        };
+
         function renderTagFilters() {
           const box = $("tag-filters");
-          box.hidden = tagCounts.length === 0;
+          const toggle = $("tags-toggle");
+          toggle.hidden = tagCounts.length === 0;
+          if (toggle.hidden) toggle.setAttribute("aria-expanded", "false");
+          box.hidden = toggle.hidden || toggle.getAttribute("aria-expanded") !== "true";
+          const activeTag = tagCounts.find(({tag}) => tag.toLowerCase() === tagFilter);
+          toggle.textContent = activeTag ? "#" + activeTag.tag : "태그";
           box.replaceChildren(...tagCounts.map(({ tag, count }) => el("button", {
             type: "button",
             className: "tag",
@@ -439,7 +474,7 @@
               },
             }, el("span", { className: "day-num", textContent: date.getDate() }),
                el("span", {}, el("span", { className: "day-name", textContent: isToday ? "오늘 · " + weekday : weekday }),
-                 el("span", { className: "day-task", textContent: entry?.first.title ?? "마감 일정 없음" })),
+                 el("span", { className: "day-task", textContent: entry?.first.title ?? "—" })),
                el("span", { className: "day-count", textContent: entry ? entry.count + "건" : "" }));
             if (isToday) day.setAttribute("aria-current", "date");
             day.dataset.date = key;
@@ -455,23 +490,56 @@
         // 오늘부터 마감일까지 남은 날 수 (두 날짜 모두 자정 기준이라 정수로 떨어진다)
         const daysLeft = (due) => Math.round((Date.parse(due) - Date.parse(today())) / 86400000);
 
-        // 마감일 표시: 기한 지남은 빨갛게, 3일 이내는 주황색 D-day, 완료된 항목은 날짜만
         function dueLabel(todo) {
-          if (todo.completed) return el("span", { className: "due", textContent: `마감 ${todo.due_date}` });
-          if (isOverdue(todo)) return el("span", { className: "due overdue", textContent: `마감 ${todo.due_date} · 기한 지남` });
-          const left = daysLeft(todo.due_date);
-          return el("span", {
-            className: left <= 3 ? "due soon" : "due",
-            textContent: `마감 ${todo.due_date} · ${left === 0 ? "오늘 마감" : `D-${left}`}`,
-          });
+          const due = todo.due_date;
+          const left = daysLeft(due);
+          const date = due.startsWith(today().slice(0, 4)) ? Number(due.slice(5, 7)) + "월 " + Number(due.slice(8)) + "일" : due;
+          let label = date + " 마감";
+          let state = "";
+          if (!todo.completed && left < 0) {
+            label = date + " 기한 지남";
+            state = "overdue";
+          } else if (!todo.completed && left <= 3) {
+            label = left === 0 ? "오늘 마감" : left === 1 ? "내일 마감" : date + " 마감";
+            state = "soon";
+          }
+          const detail = "마감 " + due + (!todo.completed && left > 0 ? " (D-" + left + ")" : "");
+          return el("time", { className: "due " + state, dateTime: due, title: detail, textContent: label });
         }
+
+        function taskActions(todo) {
+          const summary = el("summary", { textContent: "⋯", ariaLabel: todo.title + " 더보기", title: "더보기" });
+          const menu = el("details", { className: "actions", name: "task-actions" }, summary);
+          const action = (label, handler, style) => button(label, () => {
+            menu.open = false;
+            summary.focus();
+            handler();
+          }, style);
+          menu.append(el("div", { className: "action-list" },
+            action("편집", () => edit(todo)), action("복제", () => duplicate(todo)),
+            action("삭제", () => remove(todo.id), "text-btn danger")));
+          return menu;
+        }
+
+        document.addEventListener("click", (event) => {
+          const open = listEl.querySelector(".actions[open]");
+          if (open && !open.contains(event.target)) open.open = false;
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key !== "Escape") return;
+          const open = listEl.querySelector(".actions[open]");
+          if (open) {
+            open.open = false;
+            open.querySelector("summary").focus();
+          }
+        });
 
         function render() {
           const shown = visible();
           const tagLabel = tagFilter ? `#${tagCounts.find((t) => t.tag.toLowerCase() === tagFilter)?.tag ?? tagFilter} · ` : "";
           countEl.textContent = query
             ? `${tagLabel}검색 결과 ${shown.length}개 · 전체 ${todos.length}개`
-            : `${tagLabel}${shown.length} / 전체 ${todos.length}개`;
+            : (filter === "all" && !tagFilter ? "전체 " + todos.length + "개" : tagLabel + shown.length + " / 전체 " + todos.length + "개");
           emptyEl.textContent = query && shown.length === 0
             ? `‘${$("search").value.trim()}’에 대한 검색 결과가 없습니다.`
             : (todos.length ? "이 조건에 맞는 할 일이 없습니다." : "아직 할 일이 없습니다. 위에 첫 할 일을 입력하세요.");
@@ -484,20 +552,17 @@
               onchange: () => save(todo.id, { ...todo, completed: check.checked }),
             });
             const content = el("div", { className: "content" },
-              el("span", { className: todo.completed ? "title done" : "title" }, ...highlight(todo.title)),
-              badge(todo.priority));
+              el("span", { className: todo.completed ? "title done" : "title" }, ...highlight(todo.title)));
             const body = el("div", { className: "body" }, content);
             if (todo.description) body.append(el("span", { className: "desc", textContent: todo.description }));
-            const metadata = el("div", { className: "metadata" });
+            const metadata = el("div", { className: "metadata" }, badge(todo.priority));
             if (todo.due_date) metadata.append(dueLabel(todo));
             if (todo.tags.length) {
               metadata.append(el("div", { className: "tags" }, ...todo.tags.map((tag) =>
                 el("button", { type: "button", className: "tag", textContent: "#" + tag, onclick: () => setTagFilter(tag) }))));
             }
-            const actions = el("div", { className: "actions" }, button("편집", () => edit(todo)),
-              button("복제", () => duplicate(todo)), button("삭제", () => remove(todo.id), "text-btn danger"));
-            body.append(el("div", { className: "row-foot" }, metadata, actions));
-            return el("li", {}, check, body);
+            body.append(metadata);
+            return el("li", {}, check, body, taskActions(todo));
           }));
         }
 
@@ -547,6 +612,11 @@
 
         // 제목이 비어 있으면 추가 버튼을 비활성화
         const submitBtn = $("todo-form").querySelector("button[type=submit]");
+        function showTaskOptions(show) {
+          $("task-options").hidden = !show;
+          $("options-toggle").setAttribute("aria-expanded", String(show));
+        }
+        $("options-toggle").onclick = () => showTaskOptions($("task-options").hidden);
         let adding = false;
         $("title").oninput = () => {
           submitBtn.disabled = adding || !$("title").value.trim();
@@ -567,7 +637,7 @@
               tags: parseTags($("tags").value),
             });
             event.target.reset();
-            $("task-options").open = false;
+            showTaskOptions(false);
             await load();
             $("added-status").textContent = "‘" + added.title + "’ 추가됨" +
               (visible().some((todo) => todo.id === added.id) ? "" : " · 전체 목록에서 확인할 수 있습니다.");
