@@ -25,9 +25,11 @@ def todo_page(page: Page):
 
 def add(page: Page, title, description="", due="", priority="medium"):
     page.fill("#title", title)
-    page.fill("#description", description)
-    page.fill("#due", due)
-    page.select_option("#priority", priority)
+    if description or due or priority != "medium":
+        page.locator("#task-options summary").click()
+        page.fill("#description", description)
+        page.fill("#due", due)
+        page.select_option("#priority", priority)
     page.get_by_role("button", name="추가").click()
     row = item(page, title)
     expect(row).to_be_visible()
@@ -72,6 +74,8 @@ def test_add_todo(todo_page: Page, shot):
 
 
 def test_add_button_disabled_without_title(todo_page: Page, shot):
+    expect(todo_page.locator("#description")).to_be_hidden()
+    todo_page.locator("#task-options summary").click()
     todo_page.fill("#description", "제목 없이 설명만")
     expect(todo_page.get_by_role("button", name="추가")).to_be_disabled()
     todo_page.fill("#title", "   ")                                          # 공백만 입력
@@ -245,3 +249,62 @@ def test_delete_confirm_and_dismiss(todo_page: Page, shot):
     row.get_by_role("button", name="삭제").click()
     expect(item(todo_page, f"{PREFIX} 삭제할 일")).to_have_count(0)
     shot("삭제완료")
+
+
+def test_week_schedule_crosses_year_and_filters_unfinished(todo_page: Page):
+    page = todo_page
+    page.clock.set_fixed_time("2027-01-01T12:00:00Z")
+    title = f"{PREFIX} 연말 정리"
+    existing = sum(not todo["completed"] and todo["due_date"] == "2026-12-31"
+                   for todo in page.request.get("/todos").json())
+    for suffix, completed, due in [(" 진행", False, "2026-12-31"), (" 완료", True, "2026-12-31"), (" 새해", False, "2027-01-01")]:
+        page.request.post("/todos", data={"title": title + suffix, "completed": completed, "due_date": due})
+    page.reload()
+    days = page.locator("#week-days .day")
+    expect(days).to_have_count(7)
+    expect(days.first).to_have_attribute("data-date", "2026-12-28")
+    expect(days.last).to_have_attribute("data-date", "2027-01-03")
+    day = page.locator('[data-date="2026-12-31"]')
+    expect(day).to_have_accessible_name(re.compile(f"미완료 {existing + 1}건$"))
+    day.click()
+    expect(page.locator("#scope")).to_be_visible()
+    expect(item(page, title + " 진행")).to_be_visible()
+    expect(item(page, title + " 완료")).to_have_count(0)
+    expect(item(page, title + " 새해")).to_have_count(0)
+
+    item(page, title + " 진행").get_by_role("checkbox").check()
+    expect(day).to_have_accessible_name(re.compile(f"미완료 {existing}건$"))
+    expect(item(page, title + " 진행")).to_have_count(0)
+    page.locator("#scope").click()
+    expect(item(page, title + " 완료")).to_be_visible()
+    page.get_by_role("button", name="다음 주").click()
+    expect(days.first).to_have_attribute("data-date", "2027-01-04")
+    page.get_by_role("button", name="이전 주").click()
+    expect(days.first).to_have_attribute("data-date", "2026-12-28")
+    page.get_by_role("button", name="이전 주").click()
+    page.get_by_role("button", name="이번 주").click()
+    expect(days.first).to_have_attribute("data-date", "2026-12-28")
+
+
+def test_today_and_priority_shortcuts_with_search_and_tags(todo_page: Page):
+    page = todo_page
+    page.clock.set_fixed_time("2027-01-05T12:00:00Z")
+    title = f"{PREFIX} 바로가기"
+    for name, priority, due, completed in [
+        ("오늘", "high", "2027-01-05", False),
+        ("내일", "high", "2027-01-06", False),
+        ("보통", "medium", "2027-01-05", False),
+        ("완료", "high", "2027-01-05", True),
+    ]:
+        page.request.post("/todos", data={"title": title + name, "priority": priority, "due_date": due,
+                                          "completed": completed, "tags": ["바로가기"] if name == "오늘" else []})
+    page.reload()
+    page.fill("#search", title)
+    page.locator("[data-filter=today]").click()
+    expect(page.locator("#todo-list li")).to_have_count(2)
+    expect(item(page, title + "보통")).to_be_visible()
+    page.locator("[data-filter=high]").click()
+    expect(item(page, title + "내일")).to_be_visible()
+    page.locator("#tag-filters").get_by_role("button", name=re.compile("바로가기")).click()
+    expect(page.locator("#todo-list li")).to_have_count(1)
+    expect(item(page, title + "오늘")).to_be_visible()
